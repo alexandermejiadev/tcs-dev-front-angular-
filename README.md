@@ -36,7 +36,7 @@ Asegúrate de tener instalado:
 1.  **Clonar el repositorio:**
     ```bash
     git clone https://github.com/alexandermejiadev/tcs-dev-front-angular-
-    cd tcs-reto
+    cd tcs-dev-front-angular-
     ```
 
 2.  **Instalar dependencias:**
