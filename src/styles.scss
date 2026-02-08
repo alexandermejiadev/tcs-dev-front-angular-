@@ -1,1 +1,57 @@
-/* You can add global styles to this file, and also import other style files */
+/* Variables basadas en los diseños del PDF (Amarillo y grises) */
+:root {
+    --primary-color: #ffdd00;
+    /* Amarillo botón 'Agregar' [cite: 72] */
+    --secondary-color: #0f265c;
+    /* Azul oscuro Header [cite: 37] */
+    --text-color: #333333;
+    --background-light: #f5f6f8;
+    --border-color: #e9e9e9;
+    --error-color: #d82323;
+    /* Rojo para errores [cite: 35] */
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    /* Fuente estándar limpia */
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light);
+    color: var(--text-color);
+}
+
+/* Container general para centrar el contenido como en D1 [cite: 44] */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Estilos de tabla base para F1 [cite: 22] */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+
+    th,
+    td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+        background-color: #ffffff;
+        font-weight: bold;
+        color: var(--secondary-color);
+    }
+
+    /* Logotipo en la tabla */
+    img.product-logo {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+}

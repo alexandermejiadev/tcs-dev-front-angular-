@@ -1,27 +1,60 @@
-# TcsReto
+# 🏦 TcsReto - Frontend Technical Test
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.12.
+Este proyecto fue desarrollado como parte de una prueba técnica, cumpliendo estrictamente con los requisitos de **Clean Code**, **SOLID** y buenas prácticas de desarrollo, sin el uso de librerías de estilos externas.
 
-## Development server
+## 🚀 Características Principales
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+El proyecto cubre las funcionalidades solicitadas:
 
-## Code scaffolding
+* **Listado de Productos:** Visualización de datos consumidos desde una API REST local.
+* **Búsqueda en Tiempo Real:** Filtrado de productos mediante un campo de texto por nombre o descripción.
+* **Paginación Personalizada:** Control de cantidad de registros a mostrar (5, 10, 20 resultados por página).
+* **Formulario Reactivo:**
+    * Validaciones síncronas (Campos requeridos, longitud mínima/máxima).
+    * **Validación Asíncrona:** Verificación de ID único contra el servidor para evitar duplicados.
+    * **Lógica de Negocio:** La fecha de revisión se calcula y asigna automáticamente para ser exactamente un año posterior a la fecha de liberación seleccionada.
+* **Edición de Productos:** Reutilización del formulario con carga de datos existentes, manteniendo la integridad del ID (campo deshabilitado).
+* **Eliminación:** Implementación de un **Menú Contextual** (Dropdown) y un **Modal de Confirmación** personalizado maquetado desde cero.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## 🛠️ Stack Tecnológico
 
-## Build
+* **Framework:** Angular 14+.
+* **Lenguaje:** TypeScript 4.8+.
+* **Estilos:** SCSS (Sass) - **Sin Frameworks** (Bootstrap, Tailwind, Material) para demostrar dominio de CSS Grid y Flexbox.
+* **Testing:** Jasmine & Karma. Coverage **> 70%**.
+* **HTTP:** `HttpClient` conectado al backend local.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## 📋 Prerrequisitos
 
-## Running unit tests
+Asegúrate de tener instalado:
+* Node.js.
+* Angular CLI.
+* **Backend:** El servidor local (`repo-interview-main`) debe estar corriendo en el puerto `3002`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## ⚙️ Instalación y Ejecución
 
-## Running end-to-end tests
+1.  **Clonar el repositorio:**
+    ```bash
+    git clone https://github.com/alexandermejiadev/tcs-dev-front-angular-
+    cd tcs-reto
+    ```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+2.  **Instalar dependencias:**
+    ```bash
+    npm install
+    ```
 
-## Further help
+3.  **Ejecutar el servidor de desarrollo:**
+    ```bash
+    npm start
+    ```
+    Navega a `http://localhost:4200/`.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## ✅ Testing y Cobertura
+
+El proyecto cuenta con pruebas unitarias robustas que cubren servicios, componentes y lógica de negocio.
+
+Para ejecutar los tests y generar el reporte de cobertura:
+
+```bash
+ng test --no-watch --code-coverage

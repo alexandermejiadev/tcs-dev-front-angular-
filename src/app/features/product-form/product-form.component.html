@@ -1,0 +1,58 @@
+<div class="form-container">
+    <div class="form-header">
+        <h2>Formulario de Registro</h2>
+    </div>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>ID</label>
+                <input type="text" formControlName="id" [class.error-border]="isInvalid('id')" placeholder="trj-crd">
+                <span class="error-msg" *ngIf="isInvalid('id')">
+                    <span *ngIf="productForm.get('id')?.errors?.['required']">ID es requerido</span>
+                    <span *ngIf="productForm.get('id')?.errors?.['minlength']">Mínimo 3 caracteres</span>
+                    <span *ngIf="productForm.get('id')?.errors?.['maxlength']">Máximo 10 caracteres</span>
+                    <span *ngIf="productForm.get('id')?.errors?.['idExists']">¡ID ya existe!</span>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" formControlName="name" [class.error-border]="isInvalid('name')">
+                <span class="error-msg" *ngIf="isInvalid('name')">Este campo es requerido (5-100 chars)</span>
+            </div>
+
+            <div class="form-group">
+                <label>Descripción</label>
+                <input type="text" formControlName="description" [class.error-border]="isInvalid('description')">
+                <span class="error-msg" *ngIf="isInvalid('description')">Este campo es requerido (10-200 chars)</span>
+            </div>
+
+            <div class="form-group">
+                <label>Logo</label>
+                <input type="text" formControlName="logo" [class.error-border]="isInvalid('logo')"
+                    placeholder="https://...">
+                <span class="error-msg" *ngIf="isInvalid('logo')">Este campo es requerido</span>
+            </div>
+
+            <div class="form-group">
+                <label>Fecha Liberación</label>
+                <input type="date" formControlName="date_release" [min]="minDate"
+                    [class.error-border]="isInvalid('date_release')">
+                <span class="error-msg" *ngIf="isInvalid('date_release')">Debe ser igual o mayor a hoy</span>
+            </div>
+
+            <div class="form-group">
+                <label>Fecha Revisión</label>
+                <input type="date" formControlName="date_revision" readonly class="readonly-input">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="onReset()">Reiniciar</button>
+            <button type="submit" class="btn-primary" [disabled]="productForm.invalid && !isEditMode">Enviar</button>
+        </div>
+
+    </form>
+</div>

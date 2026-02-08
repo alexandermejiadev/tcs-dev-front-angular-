@@ -1,0 +1,75 @@
+<div class="main-container">
+
+    <div class="top-bar">
+        <div class="search-container">
+            <input type="text" placeholder="Buscar" [ngModel]="searchTerm" (ngModelChange)="onSearch($event)"
+                class="search-input" />
+        </div>
+        <button class="btn-primary" routerLink="/add">Agregar</button>
+    </div>
+
+    <div class="table-container">
+        <div *ngIf="isLoading" class="loading-state">Cargando...</div>
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+        <table *ngIf="!isLoading && !errorMessage">
+            <thead>
+                <tr>
+                    <th>Logo</th>
+                    <th>Nombre del producto</th>
+                    <th>Descripción</th>
+                    <th>Fecha de liberación</th>
+                    <th>Fecha de reestructuración</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let product of filteredProducts">
+                    <td>
+                        <img [src]="product.logo" class="product-logo" onerror="this.src='assets/default-logo.png'">
+                    </td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.description }}</td>
+                    <td>{{ product.date_release | date:'dd/MM/yyyy' }}</td>
+                    <td>{{ product.date_revision | date:'dd/MM/yyyy' }}</td>
+
+                    <td class="actions-cell">
+                        <button class="icon-menu" (click)="toggleMenu(product.id, $event)">
+                            ⋮
+                        </button>
+
+                        <div class="dropdown-menu" *ngIf="activeMenuId === product.id">
+                            <button (click)="editProduct(product)">Editar</button>
+                            <button (click)="confirmDelete(product)" class="delete-opt">Eliminar</button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="table-footer">
+            <div class="results-count">{{ filteredProducts.length }} Resultados</div>
+            <div class="pagination-select">
+                <select (change)="onItemsPerPageChange($event)">
+                    <option [value]="5">5</option>
+                    <option [value]="10">10</option>
+                    <option [value]="20">20</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showDeleteModal">
+    <div class="modal-content">
+        <div class="modal-header">
+        </div>
+        <div class="modal-body">
+            <p>¿Estás seguro de eliminar el producto {{ productToDelete?.name }}?</p>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-cancel" (click)="closeModal()">Cancelar</button>
+            <button class="btn-confirm" (click)="deleteProduct()">Confirmar</button>
+        </div>
+    </div>
+</div>
